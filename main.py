@@ -27,7 +27,7 @@ def check_line(line):
         return False
     if line != line.strip():
         return False
-    if "\n" in line or "\r" in line:
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
         return False
     if line.count(".") != 1 or not line.endswith("."):
         return False
